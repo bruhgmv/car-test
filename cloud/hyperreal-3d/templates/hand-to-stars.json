@@ -1,0 +1,4 @@
+{"title":"Hand to stars","fps":24,"size":[1920,1080],"engine":"blender","shots":[
+ {"id":"hand","scene":"hand","dur":8.7,"params":{}},
+ {"id":"eye","scene":"eye","dur":7.4,"join":"fade","_t0":8.3,"params":{}},
+ {"id":"stars","scene":"stars","dur":5,"join":"fade","params":{}}],"sound":{"score":true}}

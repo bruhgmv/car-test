@@ -1,0 +1,20 @@
+CREDITS - car-test ("Night Run - 1970 Nova SS")
+Put the lines marked [description] in the video description.
+
+[description] 3D car model: "MUSCLE CAR model FREE - 1970 Chevrolet Nova SS (Variation)" by Andrup23 (CGTrader)
+              https://www.cgtrader.com/free-3d-models/car/car/muscle-car-model-free - Royalty Free Licence
+              Source file: models/car.glb; re-textured and re-lit for this film.
+[description] Photo textures: Poly Haven, CC0 - https://polyhaven.com
+              asphalt_02, asphalt_04 (wet road surface, roughness and displacement maps)
+[description] Runtime: Hyperreal 3D / Bloodshot by Final Phase, MIT - https://github.com/anomalyco/bloodshot
+              (vendored under cloud/hyperreal-3d for the cloud render notebook)
+[description] Rendered with Blender (GPL) - https://www.blender.org
+
+Notes
+- No kit models (mountains, Earth, runner, depth model) are used by this scene. Terrain, trees,
+  streetlamps, guardrail, road lines, markings, materials and sound are generated in code.
+- Soundtrack: original generated wind bed and soft score from sound.py (nothing to license).
+  If you replace it with your own track via film.json "sound": {"own": "music.mp3"}, credit and
+  licence for that track are yours to provide.
+- The car model's licence is free to use with attribution; do not resell or redistribute the model
+  file as a standalone asset.

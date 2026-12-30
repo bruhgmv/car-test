@@ -1,0 +1,11 @@
+# render output and checks (regenerated; never commit)
+shots/
+out/
+checks/
+
+# local caches / OS noise
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db

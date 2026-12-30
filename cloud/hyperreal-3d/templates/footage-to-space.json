@@ -1,0 +1,4 @@
+{"title":"Footage to space","fps":24,"size":[1920,1080],"engine":"blender","shots":[
+ {"id":"film","scene":"footage","src":"footage/clip.mp4","from":0,"to":3},
+ {"id":"mountain","scene":"mountain","dur":9,"join":"cut","from_footage":true,"place":{"name":"Mount Everest","lat":27.9881,"lon":86.925},"params":{}},
+ {"id":"space","scene":"earth","dur":7,"join":"cloud","params":{}}],"sound":{"score":true}}

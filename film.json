@@ -1,0 +1,11 @@
+{
+ "title": "Night Run - 1970 Nova SS",
+ "fps": 24,
+ "size": [1920, 1080],
+ "engine": "blender",
+ "shots": [
+  {"id": "car", "scene": "car", "dur": 10, "params": {}, "sound": "wind"}
+ ],
+ "look": {"contrast": 0.2, "warm": 0.35, "glow": 1.2, "grain": 1, "fade_out": 0.6},
+ "sound": {"score": true, "score_level": 0.8, "effects": 1}
+}

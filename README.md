@@ -14,7 +14,7 @@ NVIDIA machine) to render the film.
 |---|---|
 | Title | Night Run — 1970 Nova SS |
 | Shot | `car` — one continuous 10.0 s tracking move (240 frames) |
-| Format | 1920×1080, 24 fps, H.264 MP4 + AAC stereo |
+| Format | 1920×1080 project, 24 fps, H.264 MP4 + AAC stereo (cloud final default 1600×900 / 32 spp) |
 | Engine | Blender 4.5 LTS / Cycles (verified on Blender 5.3.1), `blur=0.5` final |
 | Camera | 38–48 mm, f/2.8, low offset curve (0.58–0.96 m), focus distance keyed every frame |
 | Car | Andrup23's free 1970 Chevrolet Nova SS, re-shaded with 9 materials from its texture atlas |
@@ -60,14 +60,17 @@ copy of the Hyperreal 3D runtime (MIT) so the host needs no skill install.
      Node 18+ if missing,
    - downloads and extracts **Blender 4.5.18 LTS** for Linux x64 into scratch space,
    - runs `node cloud/hyperreal-3d/scripts/h3d.mjs setup --engine blender`,
-   - runs `node cloud/hyperreal-3d/scripts/h3d.mjs make <project> final --w 1920 --spp 48`,
+   - runs a quick **still test** first: `node cloud/hyperreal-3d/scripts/h3d.mjs still <project> car 0.5,5,9.5 --w 960 --spp 24` → `checks/still_car.jpg`,
+   - runs `node cloud/hyperreal-3d/scripts/h3d.mjs make <project> final --w 1600 --spp 32`,
    - copies `final_sheet.jpg` next to the video on Drive (Colab) and prints the output paths.
 
-Plan for a few hours at 1920×1080 / 48 spp on one T4. The render is resumable: if Colab
-disconnects, reopen the notebook, re-run the cells, and frames already on Drive are skipped.
-`make final` ends with `sound.py`, `finish.py` and `check.py`, producing:
+Look at `checks/still_car.jpg` (three frames: 0.5 s, 5 s, 9.5 s) before the final cell starts; it does
+not touch `shots/`. The cloud default final is **1600 wide at 32 spp** (cheaper, resumable). For full HD
+set `WIDTH = 1920` and `SPP = 48` in the first cell. The render is resumable: if Colab disconnects,
+reopen the notebook, re-run the cells, and frames already on Drive are skipped. `make final` ends with
+`sound.py`, `finish.py` and `check.py`, producing:
 
-- `out/final.mp4` — 1920×1080, 24 fps, 10 s, H.264 + AAC
+- `out/final.mp4` — 1600×900 at the cloud default (1920×1080 with `WIDTH=1920`), 24 fps, 10 s, H.264 + AAC
 - `out/sound.wav` — generated soundtrack
 - `checks/final_sheet.jpg` — 24-frame contact sheet to inspect by eye
 - `checks/final.json` — measured checks (length, dark frames, frozen frames, loudness)
@@ -76,23 +79,24 @@ On Colab the deliverables are in `MyDrive/car-test-render/out/final.mp4` and
 `MyDrive/car-test-render/final_sheet.jpg`. On Kaggle use the Output panel or
 `/kaggle/working/car-test/out/final.mp4`.
 
-Quality knobs are at the top of the first cell: `SPP` (32 faster, 48 default, 64 cleaner) and
-`WIDTH` (1920; the CLI's default final width is 1600 if `--w` is omitted). Changing either
-invalidates existing frames for this shot, so only change before a fresh run.
+Quality knobs are at the top of the first cell: `SPP` (32 default; 16 faster, 48 cleaner) and
+`WIDTH` (1600 default; 1920 for full HD, 1280 for a fast check). The still test uses `STILL_*`
+constants there too. Changing `SPP`/`WIDTH` invalidates existing frames for this shot, so only
+change before a fresh run.
 
 ### Option B — any Linux NVIDIA GPU machine
 
 From a checkout of this repo:
 
 ```bash
-bash cloud/render_linux_gpu.sh                    # 1920 wide, 48 spp
-SPP=32 bash cloud/render_linux_gpu.sh             # faster
-WIDTH=1600 SPP=48 bash cloud/render_linux_gpu.sh  # CLI default final width
+bash cloud/render_linux_gpu.sh                    # 1600 wide, 32 spp
+STILL=1 bash cloud/render_linux_gpu.sh            # still test (0.5,5,9.5) then final
+WIDTH=1920 SPP=48 bash cloud/render_linux_gpu.sh  # full HD, cleaner
 ```
 
 It needs `python3` (3.10–3.12), `curl`, `git`; everything else (packages, ffmpeg fallback, Node 22,
 Blender 4.5.18) is installed into `~/.cache/car-test-cloud` on first run. Outputs land in
-`out/final.mp4` and `checks/final_sheet.jpg`.
+`out/final.mp4`, `checks/final_sheet.jpg` and (with `STILL=1`) `checks/still_car.jpg`.
 
 ## Local use (on a GPU machine with the skill installed)
 

@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Night Run - 1970 Nova SS: one-command Linux GPU render (Colab VM, Kaggle, RunPod, vast.ai, bare Ubuntu).
 # Run from a checkout of the repo:  bash cloud/render_linux_gpu.sh
-# Overrides: SPP=32 WIDTH=1920 H3D_PY=/path/to/python3 CAR_TEST_CLOUD_CACHE=/big/cache
+# Defaults: 1600 wide, 32 spp. Overrides: SPP=48 WIDTH=1920 H3D_PY=/path/to/python3 CAR_TEST_CLOUD_CACHE=/big/cache
+# Optional quick look test before the final: STILL=1 bash cloud/render_linux_gpu.sh
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -10,8 +11,9 @@ H3D="cloud/hyperreal-3d/scripts/h3d.mjs"
 BLENDER_VER="4.5.18"
 BLENDER_SERIES="Blender4.5"
 NODE_VER="22.12.0"
-SPP="${SPP:-48}"
-WIDTH="${WIDTH:-1920}"
+SPP="${SPP:-32}"
+WIDTH="${WIDTH:-1600}"
+STILL="${STILL:-0}"
 CACHE="${CAR_TEST_CLOUD_CACHE:-$HOME/.cache/car-test-cloud}"
 H3D_HOME="${H3D_HOME:-$HOME/.cache/car-test-h3d}"
 PY="${H3D_PY:-$(command -v python3 || true)}"
@@ -79,7 +81,12 @@ export H3D_HOME H3D_BLENDER="$BLENDER" H3D_PY="$PY"
 echo "== Hyperreal 3D setup =="
 node "$H3D" setup --engine blender
 
-echo "== Render: 1920x1080-class final, ${SPP} spp, resumable =="
+if [ "$STILL" = "1" ]; then
+  echo "== Quick look test: stills 0.5,5,9.5 (960 wide, 24 spp) -> checks/still_car.jpg =="
+  node "$H3D" still "$ROOT" car "0.5,5,9.5" --w 960 --spp 24
+fi
+
+echo "== Render: ${WIDTH} wide, ${SPP} spp, resumable =="
 node "$H3D" make "$ROOT" final --w "$WIDTH" --spp "$SPP"
 
 echo "DONE"
